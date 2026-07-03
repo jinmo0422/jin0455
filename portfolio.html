@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>구진모 | 포트폴리오 - 작품소개</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="디자이너 구진모의 포토샵 합성 디자인, 일러스트 그래픽, Blender 3D 모델링 및 반응형 웹 사이트 포트폴리오 작품을 소개합니다.">
+  <meta name="keywords" content="구진모, 포트폴리오, 그래픽 디자인, 3D 모델링, 웹디자인, 포토샵, 일러스트레이터, 블렌더">
+  <!-- Boxicons for modern icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">JINMO<span>.PORTFOLIO</span></a>
+      
+      <button class="hamburger" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-profile">인적사항</a></li>
+        <li><a href="portfolio.html" class="nav-link active" id="nav-portfolio">포트폴리오</a></li>
+        <li><a href="activities.html" class="nav-link" id="nav-activities">활동사항</a></li>
+        <li><a href="certifications.html" class="nav-link" id="nav-certs">자격사항</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section>
+      <div class="section-title-wrapper">
+        <span class="section-subtitle">Creative Works</span>
+        <h2 class="section-title">포트폴리오 작품</h2>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+        <!-- Card 2 (3D) -->
+        <div class="glass-card portfolio-item" data-category="3d" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div class="portfolio-img-wrapper" style="position: relative; height: 220px; background: var(--bg-secondary); overflow: hidden; border-bottom: 1px solid var(--border-color); cursor: pointer;">
+            <img src="images/portfolio_3d1.jpg" alt="3D 로우폴리 에셋 모델링" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="width:100%; height:100%; object-fit:cover; transition:var(--transition-slow);">
+            <div class="portfolio-placeholder-img" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; color:var(--color-text-muted);">
+              <i class='bx bx-cube' style="font-size:3rem; color:var(--color-secondary); margin-bottom:0.5rem;"></i>
+              <span style="font-size:0.85rem;">작품 이미지 준비중</span>
+            </div>
+            <div class="portfolio-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 9, 12, 0.85); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--transition-normal);">
+              <span class="tag" style="border-color: var(--color-secondary); color: var(--color-secondary); background: rgba(168, 85, 247, 0.1);">자세히 보기</span>
+            </div>
+          </div>
+          <div class="portfolio-details" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem;">
+              <span class="tag" style="font-size:0.75rem; padding:0.2rem 0.6rem;">Blender</span>
+              <span class="tag" style="font-size:0.75rem; padding:0.2rem 0.6rem;">3D Modeling</span>
+            </div>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin-top: 0.3rem;">XR 가상공간 탑재용 3D 오브젝트 에셋</h3>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted);">Blender를 사용하여 모델링, 텍스처링 및 최적화를 거쳐 메타버스 공간에 탑재 가능한 3D 에셋입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-info">
+        <p><strong>구진모 | 준비된 디자이너 포트폴리오</strong></p>
+        <p class="copyright">© 2026 Gu Jin Mo. All Rights Reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:jinmo0422@naver.com" class="tag" style="text-decoration: none;"><i class='bx bx-envelope'></i> 이메일 문의</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <!-- Portfolio page-specific interactive scripting -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hover zoom effects logic
+      const wrappers = document.querySelectorAll('.portfolio-img-wrapper');
+      wrappers.forEach(wrap => {
+        const img = wrap.querySelector('img');
+        const overlay = wrap.querySelector('.portfolio-overlay');
+        
+        wrap.addEventListener('mouseenter', () => {
+          if (img) img.style.transform = 'scale(1.08)';
+          if (overlay) overlay.style.opacity = '1';
+        });
+        
+        wrap.addEventListener('mouseleave', () => {
+          if (img) img.style.transform = 'scale(1)';
+          if (overlay) overlay.style.opacity = '0';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
